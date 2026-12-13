@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f8fb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
+<title>拾音 · 我喜欢的版本</title>
+<style>@@STYLES@@</style>
+</head>
+<body>
+@@ICONS@@
+<div class="layout" id="layout">
+  <button type="button" id="shade" tabindex="-1" aria-label="关闭侧栏" hidden></button>
+  <aside id="side" aria-label="音乐库导航">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span>拾音</span>
+      <button class="iconbtn onlysmall" id="closeNav" aria-label="关闭导航" data-i="close"></button>
+    </div>
+    <div class="sideScroll">
+      <nav aria-label="我的音乐">
+        <p class="sideLabel">我的音乐</p>
+        <div id="views" class="sideGroup"></div>
+      </nav>
+      <nav id="originNav" aria-label="收藏来源" hidden>
+        <p class="sideLabel">收藏来源</p>
+        <div id="origins" class="sideGroup"></div>
+      </nav>
+    </div>
+    <div class="sideFoot">
+      <button class="sideChoice" type="button" id="loadSongs"><span data-i="upload"></span><span>导入歌单</span></button>
+      <button id="sync" class="sideChoice"><span data-i="archive"></span><span>备份与恢复</span><i id="dirty" hidden></i></button>
+      <button id="preferences" class="sideChoice"><span data-i="settings"></span><span>偏好设置</span></button>
+      <button id="saveState" class="smallStatus"><i></i><span id="storageLabel">本机保存</span></button>
+    </div>
+  </aside>
+  <main id="main">
+    <div class="sticky">
+      <header class="top">
+        <button type="button" id="menu" class="onlysmall iconbtn" aria-label="打开导航" aria-controls="side" aria-expanded="false" data-i="menu"></button>
+        <div id="unified">
+          <div class="searchBox">
+            <span data-i="search"></span>
+            <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="搜索歌曲、歌手、专辑或别名" placeholder="搜索歌曲、歌手、专辑或别名" maxlength="300">
+            <button class="iconbtn" type="button" id="clearQ" aria-label="清空搜索" data-i="xCircle" hidden></button><kbd id="keycap">/</kbd>
+          </div>
+          <div class="searchPlatform">
+            <a id="webSearch" class="topAction" target="_blank" rel="noopener noreferrer" role="button" tabindex="0"></a>
+            <button type="button" id="platformPick" data-i="down" aria-haspopup="true" aria-expanded="false" aria-label="选择搜索平台"></button>
+          </div>
+          <div id="platformList" class="pop" hidden></div>
+        </div>
+        <div class="fill"></div>
+        <button type="button" id="newTrack" class="btn plain" aria-label="添加歌曲" title="添加歌曲"><span data-i="plus"></span><span class="addText">添加歌曲</span></button>
+      </header>
+    </div>
+    <div class="content">
+      <section class="hero" id="hero">
+        <div class="cover" aria-hidden="true">@@COVER@@</div>
+        <div class="heroText">
+          <h1 id="heading">收藏总歌单</h1>
+          <div class="summary" id="summary"></div>
+          <div class="heroTools">
+            <button class="btn primary" type="button" id="importHero" aria-label="导入歌单" title="导入歌单"><span data-i="upload"></span>导入歌单</button>
+            <button class="btn plain" type="button" id="random"><span data-i="shuffle"></span>随机找歌</button>
+            <button class="btn plain" type="button" id="export" aria-label="导出歌单" title="导出歌单"><span data-i="download"></span>导出歌单</button>
+            <button class="btn plain" id="clearDemo" type="button" hidden>移除示例</button>
+            <button class="btn plain" id="clearHistory" type="button" hidden>清除记录</button>
+          </div>
+        </div>
+        <svg class="heroLines" viewBox="0 0 455 194" fill="none" preserveAspectRatio="none" aria-hidden="true"><g id="waves" stroke="currentColor" stroke-width="0.8"></g></svg>
+      </section>
+      <button type="button" id="warning" class="warning" hidden></button>
+      <div id="mobileViews" class="quicknav" aria-label="快捷视图"></div>
+      <div class="tools">
+        <div class="listTitle"><h2 id="listName">歌曲列表</h2><span id="count" aria-live="polite"></span><button id="resetMini" aria-label="清除当前筛选" class="linkBtn" hidden>重置</button></div>
+        <div class="toolset">
+          <label class="check"><input type="checkbox" id="hideClips"><span>隐藏短片段</span></label>
+          <button type="button" id="filterBtn" class="tool" aria-haspopup="true" aria-expanded="false"><span data-i="sliders"></span><span id="filterText">筛选</span></button>
+          <button type="button" id="sortBtn" class="tool" aria-haspopup="true" aria-expanded="false"><span data-i="sort"></span><span id="sortText">默认排序</span></button>
+          <div id="filterPanel" class="pop" hidden>
+            <div class="popTitle">曲目类型</div>
+            <div id="modes"></div>
+            <hr>
+            <label class="popLine"><input type="checkbox" id="hideShort">隐藏不足 1 分钟的片段</label>
+          </div>
+          <div id="sortPanel" class="pop" hidden></div>
+        </div>
+      </div>
+      <div class="grid tableHead" aria-hidden="true">
+        <div class="num">#</div><div>歌曲 / 歌手</div><div class="album">专辑</div><div class="sourceCell">来源</div><div class="time">时长</div>
+        <div class="fast">快捷搜索</div><div class="myVersion">我的版本</div><div></div>
+      </div>
+      <div id="results" role="list" aria-label="歌曲列表"></div>
+      <div id="empty" hidden>
+        <div class="emptyIcon" data-i="disc"></div>
+        <h3 id="noneTitle"></h3>
+        <p id="noneText"></p>
+        <div class="inline center" id="noneActions"></div>
+      </div>
+      <div class="moreRow"><button type="button" class="btn plain" id="more" hidden></button><span id="endLabel"></span></div>
+    </div>
+  </main>
+</div>
+<div id="dock" hidden aria-label="刚搜索的歌曲">
+  <span data-i="link"></span>
+  <div class="dockText"><strong id="dockSong"></strong><small id="dockHelp">粘贴分享链接即可绑定</small></div>
+  <button class="btn primary" id="dockBind">绑定版本</button>
+  <button class="iconbtn" id="dockClose" aria-label="关闭绑定提示" data-i="close"></button>
+</div>
+<dialog id="dialog" aria-labelledby="dlgTitle">
+  <div class="dialogHead"><h2 id="dlgTitle"></h2><button id="dlgClose" class="iconbtn" data-i="close" aria-label="关闭对话框"></button></div>
+  <div id="dlgBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input id="listInput" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+<input id="backupInput" type="file" accept="application/json,.json" hidden>
+<noscript>需要在浏览器中启用 JavaScript 才能查找歌曲。</noscript>
+<script type="application/json" id="snapshot">{}</script>
+<script>
+(() => {
+'use strict';
+@@CODE@@
+})();
+</script>
+</body>
+</html>
