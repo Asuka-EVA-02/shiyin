@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 164" width="222" height="164" fill="none">
+<defs>
+  <linearGradient id="sSky" x1=".3" y1="0" x2=".6" y2=".85">
+    <stop stop-color="#554cad"/><stop offset=".35" stop-color="#9185ed"/><stop offset=".67" stop-color="#e3b1cf"/><stop offset="1" stop-color="#ffd396"/>
+  </linearGradient>
+  <linearGradient id="sSun" x1="0" y1=".1" x2=".45" y2="1">
+    <stop stop-color="#fff5ce"/><stop offset="1" stop-color="#ffbc9c"/>
+  </linearGradient>
+  <linearGradient id="sLake" x1="0" y1="0" x2=".05" y2="1">
+    <stop stop-color="#f6b7ad"/><stop offset=".28" stop-color="#cc94cf"/><stop offset="1" stop-color="#675bc3"/>
+  </linearGradient>
+  <linearGradient id="sGloss" x1="0" y1="0" x2="1" y2="1">
+    <stop offset=".12" stop-color="#12101e"/><stop offset=".4" stop-color="#252337"/><stop offset=".48" stop-color="#5d596e"/><stop offset=".59" stop-color="#191824"/><stop offset="1" stop-color="#090815"/>
+  </linearGradient>
+  <filter id="sGrain" width="100%" height="100%" x="0" y="0" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="edgeBlur"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <clipPath id="sClip"><rect x="3" y="6" width="152" height="152" rx="9"/></clipPath>
+</defs>
+<g transform="translate(140 82)">
+ <circle r="74" fill="#141226"/>
+ <circle r="72" fill="url(#sGloss)"/>
+ <circle r="50" stroke="#090815" stroke-width="40" opacity=".25"/>
+ <g fill="none" stroke="#a799c2" opacity=".54" stroke-width=".55">
+  <circle r="70"/><circle r="67.7"/><circle r="65.4"/><circle r="63.1"/><circle r="60.8"/><circle r="58.5"/><circle r="56.2"/><circle r="53.9"/><circle r="51.6"/><circle r="49.3"/><circle r="47"/><circle r="44.7"/><circle r="42.4"/><circle r="40.1"/><circle r="37.8"/><circle r="35.5"/><circle r="33.2"/><circle r="30.9"/><circle r="28.6"/>
+ </g>
+ <circle r="25" fill="#b798f3"/><circle r="21" stroke="#e6ddff" stroke-width=".7"/><circle r="6" fill="#e5dafa"/>
+</g>
+<rect x="134" y="17" width="25" height="130" fill="#060710" opacity=".55" filter="url(#edgeBlur)"/>
+<g clip-path="url(#sClip)">
+ <path fill="url(#sSky)" d="M0 0h158v162H0z"/>
+ <circle cx="100" cy="75" r="32" fill="url(#sSun)"/>
+ <g fill="#fff8e9">
+   <path d="M29 31c.9 4.3 1.3 4.7 5.5 5.5-4.2.8-4.6 1.2-5.5 5.5-.8-4.3-1.2-4.7-5.5-5.5 4.3-.8 4.7-1.2 5.5-5.5z"/>
+   <circle cx="67" cy="25" r=".8"/><circle cx="110" cy="23" r=".8"/><circle cx="56" cy="52" r=".7"/>
+   <circle cx="19" cy="69" r=".6"/><circle cx="132" cy="42" r=".9"/><circle cx="85" cy="43" r=".6"/><circle cx="42" cy="21" r=".6"/>
+ </g>
+ <path d="M2 62 Q69 55 117 13" stroke="#fff7df" stroke-width=".5" opacity=".55"/>
+ <path d="M0 87 22 75 38 80 57 70 67 76 77 73 92 81 116 70 135 58 157 55V115H0Z" fill="#ad81c3"/>
+ <path d="m0 72 22-6 20 10 11 1 12 8 18 4 22 10H0Z" fill="#6b57af"/>
+ <path d="m159 65-14 3-19 10-12 2-20 9-27 8h92z" fill="#7d5ebd"/>
+ <path d="M0 94h159v70H0z" fill="url(#sLake)"/>
+ <path d="M59 95h74l-39 2-26 1 47 1-39 3 32 1-18 1-17 2 26 1-36 2 20 3-30 4 19 2-32 5 23-7-21-1 30-5-16-1 26-4-15-4 19-1-21-1 15-2z" fill="#ffe1b8" opacity=".8"/>
+ <path d="m0 78 20 5 11 7 34 7-40 2 22 3-47 3z" fill="#473f91"/>
+ <path d="M156 84c-17-2-22 3-27 6s-17 4-21 5l50 2zM158 95l-20 4-13 1-17 8 23 2 27-4z" fill="#534092"/>
+ <path d="m0 106 16 2 12 7 15 4 8 4 13 2 22 10-9 8-34 6H0z" fill="#4e3d98"/>
+ <path d="M158 103c-18 1-27 10-39 11-17 1-30 10-41 16-13 8-51 10-69 32h150z" fill="#302c73"/>
+ <path d="M0 124c24 4 46 20 86 19 21-1 36-17 72-17v36H0z" fill="#191d4b"/>
+ <path d="m67 58 4 1 3-3m-18-8 3 1 3-2m17 1 2 1 2-2" stroke="#3c346e" stroke-width="1.1" stroke-linecap="round"/>
+ <rect x="0" y="0" width="158" height="164" filter="url(#sGrain)" opacity=".16" style="mix-blend-mode:overlay"/>
+ <path d="M6 7v147" stroke="#efe2ff" opacity=".22" stroke-width=".65"/>
+</g>
+</svg>
